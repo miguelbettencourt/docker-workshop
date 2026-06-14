@@ -1,6 +1,7 @@
 import pandas as pd
 from sqlalchemy import create_engine
 from tqdm.auto import tqdm
+import click
 
 dtype = {
     "VendorID": "Int64",
@@ -27,20 +28,20 @@ parse_dates = [
 ]
 
 
-def run():
-    pg_user = "root"
-    pg_password = "root"
-    pg_host = "localhost"
-    pg_port = "5432"
-    pg_db = "ny_taxi"
-    target_table = "yellow_taxi_data"
-
-    year = 2021
-    month = 1
-    chunksize = 100000
+@click.command()
+@click.option("--pg-user", default="root", help="Postgres username")
+@click.option("--pg-pass", default="root", help="Postgres password")
+@click.option("--pg-host", default="localhost", help="Postgres host")
+@click.option("--pg-port", default="5432", help="Postgres port")
+@click.option("--pg-db", default="ny_taxi", help="Postgres database name")
+@click.option("--target-table", default="yellow_taxi_data", help="Target table name in Postgres")
+@click.option("--year", default=2021, type=int, help="Year of the data to ingest")
+@click.option("--month", default=1, type=int, help="Month of the data to ingest")
+@click.option("--chunksize", default=100000, type=int, help="Number of rows to process at a time")
+def run(pg_user, pg_pass, pg_host, pg_port, pg_db, target_table, year, month, chunksize):
 
     engine = create_engine(
-        f"postgresql+psycopg://{pg_user}:{pg_password}@{pg_host}:{pg_port}/{pg_db}"
+        f"postgresql+psycopg://{pg_user}:{pg_pass}@{pg_host}:{pg_port}/{pg_db}"
     )
 
     prefix = "https://github.com/DataTalksClub/nyc-tlc-data/releases/download/yellow/"

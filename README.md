@@ -107,3 +107,6 @@ Docker compose is a way to combine multiple containers together.
 
 This command: uv run jupyter nbconvert --to=script notebook.ipynb.
 It turns the jupyter notebook into an executable python file.
+
+The next step will be to make the pipeline run configurable through the command line.
+Using the click library - for CLI.
