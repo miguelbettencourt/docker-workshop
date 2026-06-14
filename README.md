@@ -95,3 +95,15 @@ Virtual environments are created to segregate dependencies of a project from the
 
 Python lives in the .venv folder.
 
+Environment variables are ways to configure a docker application.
+
+UV lets you configure dependencies for different environments. (Dev vs Prod).
+
+To study: Port mapping and volume mapping.
+
+It is always a good practice to enforce an explicit schema when working with structured data.
+
+Docker compose is a way to combine multiple containers together.
+
+This command: uv run jupyter nbconvert --to=script notebook.ipynb.
+It turns the jupyter notebook into an executable python file.
